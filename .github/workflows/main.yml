@@ -1,7 +1,8 @@
+yaml_config = """
 name: Headless Python Environment with Bore
 
 on:
-  workflow_dispatch: # Allows manual trigger of the action
+  workflow_dispatch:
 
 jobs:
   tunnel:
@@ -18,7 +19,6 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          # Add any other packages you want pre-installed here
 
       - name: Install Bore (CLI Tunnel)
         run: |
@@ -29,20 +29,14 @@ jobs:
 
       - name: Start SSH and Expose with Bore
         env:
-          # We use a default bore server, but you can self-host or use a specific one
           BORE_SERVER: bore.pub
         run: |
-          # Set up SSH server so you can connect to it
-          sudo apt-get update && sudo apt-get install -y openssh-server
-          sudo mkdir /var/run/sshd
-          
-          # Configure a user 'runner' with a password 'runnerpass' for connection
+          sudo apt-get update
+          sudo apt-get install -y openssh-server
+          sudo mkdir -p /var/run/sshd
           echo 'runner:runnerpass' | sudo chpasswd
           sudo sed -i 's/#PermitRootLogin prohibit-password/PermitRootLogin yes/' /etc/ssh/sshd_config
           sudo service ssh start
-          
-          echo "=== Starting bore tunnel on port 22 ==="
-          # Connect local SSH port (22) to the bore.pub server
-          bore local 22 --server $BORE_SERVER
+          bore local 22 --server "$BORE_SERVER"
 """
 print(yaml_config)
