@@ -1,5 +1,4 @@
-yaml_config = """
-name: Headless Python Environment with Bore
+yaml_config = """name: Headless Python Environment with Bore
 
 on:
   workflow_dispatch:
